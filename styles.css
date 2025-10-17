@@ -1,0 +1,417 @@
+
+
+/* ------------------------------- 1. Global Styles -------------------------------- */
+
+/* Kleuren en Fonts importeren (Opdracht 1.2) */
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@900&family=Roboto:wght@400;500;700&display=swap');
+
+:root {
+    /* Kleuren d.m.v. CSS Variabelen (Bonus/Tip Opdracht 1.2) */
+    --color-purple: #5722CD;
+    --color-blue: #4845E4;
+    --color-pink: #ED4385;
+    --color-black: #0C0C0C;
+    --color-light-purple: #F2F0FF; /* Grote zwevende woorden */
+    --color-light-gray: #F3F6F9; /* Achtergrond projecten */
+    --color-gray: #7A7A7A; /* Service-tegel tekst */
+    --color-white: #FFFFFF;
+
+    /* Lettertypes */
+    --font-heading: 'Merriweather', serif;
+    --font-body: 'Roboto', sans-serif;
+}
+
+/* CSS Reset (Opdracht 1.2) */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    color: var(--color-black);
+    line-height: 1.6;
+}
+
+a {
+    text-decoration: none;
+    color: inherit; /* Overerving van parent kleur */
+}
+
+ul {
+    list-style: none;
+}
+
+img {
+    display: block;
+}
+
+/* ------------------------------- 2. Typography ----------------------------------- */
+
+h1, h2, h3 {
+    font-family: var(--font-heading);
+    color: var(--color-white); /* Standaard voor de header/contact blok */
+}
+
+h1 {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.section-title {
+    /* Standaard donkere tekst voor secties na de header */
+    color: var(--color-black);
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.section-title-small {
+    font-family: var(--font-body);
+    font-weight: 500;
+    color: var(--color-pink);
+    text-transform: uppercase;
+    font-size: 1rem;
+}
+
+/* ------------------------------- 3. Layout --------------------------------------- */
+
+/* --------------- 3.1 Reusables ----------------------- */
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem; /* Zijpadding voor mobiel en desktop */
+}
+
+.button {
+    display: inline-block;
+    background-color: var(--color-pink);
+    color: var(--color-white);
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    font-weight: 700;
+    /* Schaduw Button (Opdracht 2) */
+    box-shadow: 0 10px 20px rgba(237, 67, 133, 0.4);
+    /* Transformeer tekst naar hoofdletters (Opdracht 2) */
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.button:hover {
+    background-color: var(--color-purple);
+}
+
+/* --------------- 3.2 Other --------------------------- */
+
+section {
+    padding: 5rem 0;
+    position: relative; /* Voor de schuine lijnen (Bonus) */
+}
+
+
+/* ------------------------------- 4. Areas ---------------------------------------- */
+
+/* --------------- 4.1 Header ------------------------- */
+.header {
+    /* Kleurverloop/Gradient (Opdracht 2) */
+    background: linear-gradient(90deg, var(--color-purple) 0%, var(--color-blue) 100%);
+    color: var(--color-white);
+    position: relative;
+    overflow: hidden; /* Houd absolute elementen binnen de rand */
+
+    /* Zorg voor voldoende hoogte met padding (Opdracht 2) */
+    padding-bottom: 7rem;
+}
+
+.navigation {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1.5rem;
+    margin-bottom: 5rem;
+}
+
+.navigation .logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: 900;
+}
+
+.navigation ul {
+    display: flex;
+}
+
+.navigation ul li {
+    margin-left: 2rem;
+}
+
+.navigation ul li a {
+    font-weight: 500;
+    /* Let op: voor de jumplinks moet je de href="#" aanpassen naar href="#sectie-id" in de HTML! */
+}
+
+.header-content {
+    /* Centreer content in het midden van de header (Opdracht 2) */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    max-width: 800px;
+    margin: 0 auto;
+    padding-top: 3rem;
+}
+
+.header-content p {
+    font-size: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+/* Witte icoontje/Scheiding (Opdracht 2) */
+.header-icon {
+    position: absolute;
+    bottom: 0; /* Plaats onderaan de header */
+    left: 50%;
+    transform: translate(-50%, 50%); /* 50% omhoog trekken om te overlappen, 50% links voor centrering */
+    width: 60px; /* Pas deze aan op basis van de afbeelding */
+    height: auto;
+    z-index: 10;
+}
+
+/* --------------- 4.2 Introduction ------------------- */
+
+.intro-section {
+    background-color: var(--color-white);
+    text-align: center;
+    padding-top: 10rem; /* Om ruimte te maken voor de header-icon overlap */
+}
+
+.intro-content {
+    /* Centreer content (Opdracht 2) */
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.intro-content p {
+    font-size: 1.15rem;
+}
+
+.intro-content a {
+    color: var(--color-blue);
+    font-weight: 500;
+}
+
+/* --------------- 4.3 Projects ----------------------- */
+
+.projects-section {
+    background-color: var(--color-light-gray); /* Achtergrond projecten */
+    color: var(--color-black);
+}
+
+.project-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 4rem;
+    gap: 3rem;
+}
+
+/* Keer de volgorde om voor even nummers (Opdracht 3) */
+.project-item:nth-child(even) {
+    flex-direction: row-reverse;
+}
+
+.project-text {
+    flex: 1; /* Zorgt ervoor dat de tekstruimte wordt ingenomen */
+}
+
+.project-text h3 {
+    color: var(--color-black);
+}
+
+/* Image Wrapper (Opdracht 3) */
+.image-wrapper {
+    flex-basis: 50%; /* Initieel 50% breedte voor afbeelding */
+    flex-grow: 0;
+    flex-shrink: 1;
+    overflow: hidden; /* Zorgt ervoor dat de afbeelding binnen de rand blijft */
+    border-radius: 8px; /* Optioneel: netter uiterlijk */
+}
+
+.image-wrapper img {
+    /* Zorgt ervoor dat de afbeelding altijd de volledige breedte van de wrapper inneemt (Opdracht 3) */
+    width: 100%;
+    height: auto;
+}
+
+.project-link {
+    display: inline-block;
+    margin-top: 1rem;
+    color: var(--color-blue);
+    font-weight: 700;
+    position: relative;
+    /* Transitie toevoegen (Bonus) */
+    transition: color 0.3s ease;
+}
+
+.project-link:hover {
+    color: var(--color-pink);
+}
+
+
+/* --------------- 4.4 Services ------------------------- */
+
+.services-section {
+    background-color: var(--color-white);
+}
+
+.services-grid {
+    display: flex;
+    flex-wrap: wrap; /* Zodat de tegels kunnen overgaan naar de volgende rij */
+    gap: 2rem;
+    justify-content: center; /* Optioneel: centreer de tegels */
+}
+
+.service-tile {
+    /* Basisbreedte voor de tegels (Opdracht 4) */
+    flex-basis: 350px; /* Pas deze aan op basis van het design */
+    flex-grow: 1;
+    flex-shrink: 1; /* Laat tegels krimpen op kleinere schermen */
+
+    background-color: var(--color-white);
+    padding: 2rem;
+    border-radius: 8px;
+    text-align: center;
+
+    /* Schaduw (Opdracht 4) */
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+}
+
+.service-tile h3 {
+    color: var(--color-black);
+}
+
+.service-tile p {
+    color: var(--color-gray); /* Grijze tekstkleur (Opdracht 1.2) */
+    font-size: 0.95rem;
+}
+
+.service-icon {
+    width: 60px; /* Pas aan op basis van de SVG grootte */
+    height: auto;
+    margin: 0 auto 1rem;
+}
+
+/* --------------- 4.5 Contact -------------------------- */
+.contact-section {
+    /* Zelfde gradient als header (Opdracht 5) */
+    background: linear-gradient(90deg, var(--color-purple) 0%, var(--color-blue) 100%);
+    color: var(--color-white);
+    text-align: center;
+}
+
+.contact-header {
+    max-width: 600px;
+    margin: 0 auto 3rem;
+}
+
+.contact-form {
+    max-width: 800px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    text-align: left;
+}
+
+.form-group {
+    flex: 1 1 48%; /* Maakt 2 kolommen op grotere schermen */
+}
+
+.form-group.full-width {
+    flex: 1 1 100%;
+}
+
+.contact-form label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 0.5rem;
+}
+
+.contact-form input,
+.contact-form textarea {
+    /* Altijd 100% breedte in parent container (Opdracht 5) */
+    width: 100%;
+    padding: 1rem;
+    border: none;
+    border-radius: 4px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--color-black);
+}
+
+/* Placeholder styling (Tip Opdracht 5) */
+.contact-form ::placeholder {
+    color: #b0b0b0;
+}
+
+.submit-button {
+    /* Centreer de button onder het formulier */
+    margin: 1.5rem auto 0;
+    display: block;
+}
+
+/* --------------- 4.6 Footer --------------------------- */
+.footer {
+    background-color: var(--color-black);
+    color: var(--color-white);
+    padding: 1.5rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+
+/* ------------------------------- 5. Media Queries -------------------------------- */
+
+/* Voor kleinere schermen */
+@media (max-width: 768px) {
+
+    .navigation ul {
+        /* Verberg het menu op mobiel (of gebruik een hamburgermenu) */
+        display: none;
+    }
+
+    .header h1 {
+        font-size: 2.5rem;
+    }
+
+    .project-item {
+        /* Stapel de items op mobiel */
+        flex-direction: column !important; /* !important om nth-child te overschrijven */
+        text-align: center;
+    }
+
+    .project-item .project-text {
+        order: 2;
+    }
+
+    .project-item .image-wrapper {
+        order: 1;
+        flex-basis: 100%;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-group {
+        flex: 1 1 100%; /* Formuliervelden nemen de volledige breedte in op mobiel */
+    }
+}
